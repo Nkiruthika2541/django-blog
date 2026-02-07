@@ -1,0 +1,29 @@
+
+{% extends 'Base.html' %}
+
+{% block title %}NEW POST{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% load text_extras %}
+
+{% block content %}
+<div>
+  
+  {% for post_content in contents %}
+    {% if post_content.id == post %}
+      <div class="container">
+        <h2>{{ post_content.topic }}</h2>
+        <p class="text-right font-italic">Published On : {{ post_content.published_date}}</p>
+      </div>
+      <hr>
+      <br />
+      <div class="container">
+        {{ post_content.content|highlight_headings|linebreaksbr}}
+      </div>
+      
+    {% endif %}
+  {% endfor %} 
+</div>
+{% endblock%}
+  

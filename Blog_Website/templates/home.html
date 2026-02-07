@@ -1,0 +1,39 @@
+
+{% extends 'Base.html' %}
+
+{% block title %}HOME{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% load text_extras %}
+
+{% block content %}
+<div class="row">
+  {% for a in authors %}
+    <div class="col-6">
+      {% for c in contents %}
+        {% if a.id == c.author_id %}
+          {% for i in listofcategories %}
+            {% if i.id == c.category_id %}
+              <div class="card border border-info border-4 rounded">
+                <h5 class="card-header bg-info text-dark"> {{ i.categories }}</h5>
+            {% endif %}
+          {% endfor %}
+                <div class="card-body">
+                  <h5 class="card-title"><strong>{{ c.topic }}</strong></h5>
+                  <p class="card-text line-clamp">{{ c.content }}</p>
+                  <a href="{% url 'full_article' c.id  %}" class="btn btn-primary">Read Full Article</a>
+                  <a href="#" class="btn btn-primary">By {{ a.name }}</a>
+                </div>
+                <div class="card-footer text-muted text-center">
+                  Published On : {{ c.published_date|date:"d b Y" }}
+                </div>
+              </div>
+              <br>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock%}
+  

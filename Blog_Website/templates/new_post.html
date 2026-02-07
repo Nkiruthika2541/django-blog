@@ -1,0 +1,20 @@
+{% extends 'Base.html' %}
+
+{% block title %}NEW POST{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div>
+  <h2>NEW POST</h2><br>
+  <form action="" method="post" accept-charset="utf-8" class="form-group">
+    {% csrf_token %}
+    <p><strong>Author:</strong> {{ request.user.username }}
+    <br>
+    {{form|crispy}}
+    <br>
+    <button type="submit" class="btn btn-success">Create Post</button>
+  </form>
+</div>
+{% endblock%}
+  

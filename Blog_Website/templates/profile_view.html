@@ -1,0 +1,36 @@
+
+{% extends 'Base.html' %}
+
+{% block title %}NEW POST{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% load text_extras %}
+
+{% block content %}
+<div>
+  <table border="0">
+    <tr>
+      <td><b>NAME </b></td>
+      <td><b> : </b></td>
+      <td> {{ user.username }}</td>
+    </tr>
+    <tr>
+      <td><b>CONTACT NO  </b></td>
+      <td><b> : </b></td>
+      <td>{{ user.contact_no }}</td>
+    </tr>
+    <tr>
+      <td><b> EMAIL </b></td>
+      <td><b> : </b></td>
+      <td>{{ user.email }}</td>
+    </tr>
+    <tr>
+      <td><b> JOINED ON</b></td>
+      <td><b> : </b></td>
+      <td>{{ user.date_joined|date:"d b Y" }}</td>
+    </tr>
+  </table>
+</div>
+{% endblock%}
+  

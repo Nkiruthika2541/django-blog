@@ -1,0 +1,18 @@
+{% extends 'Base.html' %}
+
+{% block title %}NEW POST{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div>
+  <h2>NEW CATEGORY</h2><br>
+  <form action="" method="post" accept-charset="utf-8" class="form-group">
+    {% csrf_token %}
+    {{form|crispy}}
+    <br>
+    <button type="submit" class="btn btn-success">Add Category</button>
+  </form>
+</div>
+{% endblock%}
+  
